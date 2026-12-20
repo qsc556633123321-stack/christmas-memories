@@ -461,7 +461,7 @@ const greetingsBear=['你就是今年最棒的禮物！','叮叮噹！聖誕老�
 let collection=new Set()
 try{collection=new Set(JSON.parse(localStorage.winterBears||'[]').filter(i=>Number.isInteger(i)&&symbols[i]))}catch{}
 function slots(){
- show(`<div id="slots"><small>✦　NORTH POLE ARCADE　✦</small><h2 id="title">聖誕拉霸機</h2>
+ show(`<div id="slots"><small>✦　NORTH POLE ARCADE　✦</small><h2 id="title">聖誕拉霸機</h2><div id="watch"></div>
  <div class="machine"><div class="bulbs"></div><div class="reels"></div>
  <button id="lever" aria-label="拉下拉桿"><b></b></button><p id="hint">三個相同圖案，帶一隻小熊回家！</p></div>
  <p id="message" role="status">拉下右邊的紅色拉桿，或按下方按鈕</p>
@@ -509,7 +509,7 @@ function slots(){
  if(busy)return
  busy=spin.disabled=lever.disabled=true
  if(!left){left=3;hold.clear()}
- left--;msg.textContent='叮鈴鈴……';spin.textContent='轉動中…'
+ left--;window.villageSend?.('pull');msg.textContent='叮鈴鈴……';spin.textContent='轉動中…'
  lever.classList.add('down');setTimeout(()=>lever.classList.remove('down'),350)
  const draw=()=>Math.floor(Math.random()*symbols.length)
  await Promise.all(reels.map(async(b,i)=>{
@@ -525,7 +525,7 @@ function slots(){
  }))
  if(!root.isConnected||!dlg.open)return
  hold.clear()
- const pair=row.map((v,i)=>row.indexOf(v)!==row.lastIndexOf(v)?i:-1).filter(i=>i>=0)
+ window.villageSend?.('roll'+row.join(''));const pair=row.map((v,i)=>row.indexOf(v)!==row.lastIndexOf(v)?i:-1).filter(i=>i>=0)
  if(pair.length===3){
  left=0;const i=row[0],fresh=!collection.has(i);collection.add(i)
  try{localStorage.winterBears=JSON.stringify([...collection])}catch{}

@@ -56,7 +56,7 @@ button.onclick=()=>{
  e.preventDefault();const status=root.querySelector('[role=status]')
  if(!note.value.trim()){status.textContent='請先寫下願望。';return}
  send.disabled=true
- try{await post('wish',{name:name.value,note:note.value});draft=note.value='';status.textContent='你的願望已掛上聖誕樹！';await refresh();root.querySelector('#notes').scrollTop=0}
+ try{await post('wish',{name:name.value,note:note.value});window.villageSend?.('wish');draft=note.value='';status.textContent='你的願望已掛上聖誕樹！';await refresh();root.querySelector('#notes').scrollTop=0}
  catch(err){status.textContent=err.message}finally{send.disabled=false}
  }
  refresh()

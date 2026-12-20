@@ -2,7 +2,7 @@ const express=require('express'),fs=require('node:fs'),{DatabaseSync}=require('n
 const app=express(),db=new DatabaseSync(process.env.WINTER_DB||'winter.sqlite')
 db.exec(`CREATE TABLE IF NOT EXISTS wishes(id INTEGER PRIMARY KEY, name TEXT, note TEXT, created INTEGER);`)
 const sql=(s)=>db.prepare(s)
-const page=fs.readFileSync('index.html','utf8').replace('</body>','').replace('</html>','<script src="/wall.js"></script></html>')
+const page=fs.readFileSync('index.html','utf8').replace('</body>','').replace('</html>','<script src="/wall.js"></script><script src="/village-client.js"></script></html>')
 app.disable('x-powered-by')
 app.use((req,res,next)=>{res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});next()})
 app.get('/',(_,res)=>res.send(page))
@@ -11,6 +11,7 @@ app.get('/api/wall',(_,res)=>res.json({
  wishes:sql('SELECT name,note,created FROM wishes ORDER BY id DESC LIMIT 50').all(),
 }))
 app.use(express.json({limit:'2kb'}))
+require('./village')(app)
 const limits=new Map()
 setInterval(()=>limits.clear(),60000).unref()
 app.post('/api/:action',(req,res)=>{
