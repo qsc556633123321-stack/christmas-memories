@@ -1,0 +1,8 @@
+{
+ "name":"Winter Post",
+ "image":"mcr.microsoft.com/devcontainers/javascript-node:24",
+ "forwardPorts":[3000],
+ "portsAttributes":{"3000":{"label":"Winter Post","onAutoForward":"notify"}},
+ "postCreateCommand":"npm ci --no-audit --no-fund",
+ "postStartCommand":"nohup npm start >/tmp/winter-post.log 2>&1 </dev/null &"
+}
